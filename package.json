@@ -1,0 +1,41 @@
+{
+  "name": "@robertoattanasio/utils",
+  "version": "0.0.0",
+  "description": "Helpers shared across my projects.",
+  "license": "UNLICENSED",
+  "author": "Roberto Attanasio",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/robertoattanasio/utils.git"
+  },
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "src"
+  ],
+  "workspaces": [
+    "."
+  ],
+  "sideEffects": false,
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com"
+  },
+  "scripts": {
+    "ts:check": "tsc --noEmit",
+    "dev": "tsc --watch --preserveWatchOutput",
+    "build": "rm -rf dist && tsc",
+    "build:release": "npm run ts:check && npm run build && npm pack && changeset publish && git push --follow-tags"
+  },
+  "devDependencies": {
+    "@changesets/cli": "^2.31.1",
+    "typescript": "^6.0.3"
+  }
+}
