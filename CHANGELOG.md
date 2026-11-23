@@ -1,5 +1,10 @@
 # @robertoattanasio/utils
 
+## 1.2.0
+### Minor Changes
+
+- Add `anchorScroll`: smooth scroll to an in-page anchor without changing the URL.
+
 ## 1.1.0
 ### Minor Changes
 

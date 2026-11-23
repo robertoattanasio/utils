@@ -20,6 +20,7 @@ npm install @robertoattanasio/utils
 
 ## API
 
+- [anchorScroll](./docs/anchor-scroll.md)
 - [cssVariableGet](./docs/css-variable-get.md)
 - [mediaQueryMatches](./docs/media-query-matches.md)
 - [resourceDownload](./docs/resource-download.md)
