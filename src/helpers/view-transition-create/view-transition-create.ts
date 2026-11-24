@@ -1,4 +1,4 @@
-import { mediaQueryMatches } from "../media_query_matches/media_query_matches.js";
+import { mediaQueryMatches } from "../media-query-matches/media-query-matches.js";
 import type { ViewTransitionOptions } from "./type.js";
 
 export const viewTransitionCreate = ({ duration, ease, ...layers }: ViewTransitionOptions) => {
