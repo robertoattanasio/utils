@@ -2,31 +2,34 @@
 
 Describes a root view transition in JavaScript instead of CSS, and returns the two ways to run it.
 
-## Signature
-
 ```ts
-viewTransitionCreate(options: ViewTransitionOptions): {
+viewTransitionCreate(options: ViewTransitionCreateOptions): {
   start: (update: () => void) => void;
   join: () => void;
 }
 ```
 
-| Option     | Type                               |          |                                            |
-| ---------- | ---------------------------------- | -------- | ------------------------------------------ |
-| `duration` | `number`                           | required | seconds                                    |
-| `ease`     | `[number, number, number, number]` | required | cubic-bézier control points                |
-| `old`      | `PropertyIndexedKeyframes`         | —        | keyframes of `::view-transition-old(root)` |
-| `new`      | `PropertyIndexedKeyframes`         | —        | keyframes of `::view-transition-new(root)` |
+| Option     | Type                               | Required | Default |                                            |
+| ---------- | ---------------------------------- | -------- | ------- | ------------------------------------------ |
+| `duration` | `number`                           | yes      |         | seconds                                    |
+| `ease`     | `[number, number, number, number]` | yes      |         | cubic-bézier control points                |
+| `old`      | `PropertyIndexedKeyframes`         |          |         | keyframes of `::view-transition-old(root)` |
+| `new`      | `PropertyIndexedKeyframes`         |          |         | keyframes of `::view-transition-new(root)` |
 
-| Method  |                                                                                        |
-| ------- | -------------------------------------------------------------------------------------- |
-| `start` | starts a view transition around `update` and animates it                               |
-| `join`  | animates the view transition already running (`document.activeViewTransition`), if any |
+Types: `ViewTransitionCreateOptions`.
+
+## Returns
+
+| Field   | Type                           |                                                                                        |
+| ------- | ------------------------------ | -------------------------------------------------------------------------------------- |
+| `start` | `(update: () => void) => void` | starts a view transition around `update` and animates it                               |
+| `join`  | `() => void`                   | animates the view transition already running (`document.activeViewTransition`), if any |
 
 ## Behavior
 
 - When the transition is ready, every running `::view-transition*` animation is cancelled, including the browser's default cross-fade, then `old` and `new` are played with `fill: "both"`.
-- `mix-blend-mode` is forced to `normal` on both layers.
+- A layer left out, `old` or `new`, is not animated: its default animation is cancelled like the others.
+- `mix-blend-mode` is forced to `normal` on every layer played.
 - With `prefers-reduced-motion: reduce` the defaults are still cancelled and nothing is played: the change is instant.
 - Without View Transitions support, or on the server, `start` calls `update` directly and `join` does nothing.
 - A transition that is skipped or fails to start is ignored silently.

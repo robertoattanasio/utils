@@ -2,18 +2,18 @@
 
 Reads the computed value of a CSS custom property.
 
-## Signature
-
 ```ts
 cssVariableGet(name: `--${string}`, element?: Element): string
 ```
 
-| Parameter | Type                | Default                    |                                 |
-| --------- | ------------------- | -------------------------- | ------------------------------- |
-| `name`    | `` `--${string}` `` | required                   | the custom property, with `--`  |
-| `element` | `Element`           | `document.documentElement` | the element whose style is read |
+| Option    | Type                | Required | Default                    |                                 |
+| --------- | ------------------- | -------- | -------------------------- | ------------------------------- |
+| `name`    | `` `--${string}` `` | yes      |                            | the custom property, with `--`  |
+| `element` | `Element`           |          | `document.documentElement` | the element whose style is read |
 
-Returns the value, trimmed. `""` when the property is not set.
+## Returns
+
+The value as a `string`, trimmed. `""` when the property is not set.
 
 ## Behavior
 

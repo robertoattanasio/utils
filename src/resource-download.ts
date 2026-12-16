@@ -1,7 +1,10 @@
-import type { ResourceDownloadOptions } from "./type.js";
-
 export const resourceDownload = async ({ url, fileName }: ResourceDownloadOptions): Promise<void> => {
+  if (typeof document === "undefined") return;
+
   const response = await fetch(url);
+
+  if (!response.ok) throw new Error(`resourceDownload: ${url} answered ${response.status}`);
+
   const objectUrl = URL.createObjectURL(await response.blob());
 
   const link = document.createElement("a");
@@ -12,4 +15,9 @@ export const resourceDownload = async ({ url, fileName }: ResourceDownloadOption
   link.remove();
 
   URL.revokeObjectURL(objectUrl);
+};
+
+export type ResourceDownloadOptions = {
+  url: string;
+  fileName: string;
 };

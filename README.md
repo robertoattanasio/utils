@@ -20,11 +20,11 @@ npm install @robertoattanasio/utils
 
 ## API
 
-- [anchorScroll](./docs/anchor-scroll.md)
-- [cssVariableGet](./docs/css-variable-get.md)
-- [mediaQueryMatches](./docs/media-query-matches.md)
-- [resourceDownload](./docs/resource-download.md)
-- [viewTransitionCreate](./docs/view-transition-create.md)
+- [anchorScroll](./docs/anchor-scroll.md): scrolls to the target of an in-page anchor, without changing the URL
+- [cssVariableGet](./docs/css-variable-get.md): reads the computed value of a CSS custom property
+- [mediaQueryMatches](./docs/media-query-matches.md): tells whether a media query matches right now
+- [resourceDownload](./docs/resource-download.md): downloads a file from a URL under a chosen file name
+- [viewTransitionCreate](./docs/view-transition-create.md): a root view transition described in JavaScript
 
 ## Scripts
 

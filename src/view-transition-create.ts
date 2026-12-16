@@ -1,7 +1,6 @@
-import { mediaQueryMatches } from "../media-query-matches/media-query-matches.js";
-import type { ViewTransitionOptions } from "./type.js";
+import { mediaQueryMatches } from "./media-query-matches.js";
 
-export const viewTransitionCreate = ({ duration, ease, ...layers }: ViewTransitionOptions) => {
+export const viewTransitionCreate = ({ duration, ease, ...layers }: ViewTransitionCreateOptions) => {
   const play = () => {
     document
       .getAnimations()
@@ -35,4 +34,11 @@ export const viewTransitionCreate = ({ duration, ease, ...layers }: ViewTransiti
       if (typeof document !== "undefined" && document.activeViewTransition) animate(document.activeViewTransition);
     },
   };
+};
+
+export type ViewTransitionCreateOptions = {
+  duration: number;
+  ease: [number, number, number, number];
+  old?: PropertyIndexedKeyframes;
+  new?: PropertyIndexedKeyframes;
 };

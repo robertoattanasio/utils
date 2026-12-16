@@ -12,18 +12,17 @@ Read the helper's doc before changing it. When a helper changes, update its doc 
 ## Structure
 
 ```
+index.ts
 src/
-  index.ts
-  helpers/<name_snake_case>/<name_snake_case>.ts
-  helpers/<name_snake_case>/type.ts
+  <name>.ts
 docs/
   <name-kebab-case>.md
 ```
 
 ## Conventions
 
-- One helper per folder. Its options type, if any, lives in `type.ts` next to it.
-- Every helper and type is exported by name from `src/index.ts`.
+- One helper per file. Its options type, if any, lives in the same file, after the helper.
+- Every helper and type is exported by name from `index.ts`.
 - Helpers are `const` arrow functions, named `<subject><Verb>`: `cssVariableGet`, `resourceDownload`.
 - Options with more than one field are passed as one object.
 - Relative imports end in `.js`.
@@ -33,8 +32,8 @@ docs/
 
 ## Adding a helper
 
-1. `src/helpers/<name>/<name>.ts`, and `type.ts` if it takes options.
-2. Export it, and its type, from `src/index.ts`.
-3. `docs/<name>.md`, same layout as the others: Signature, Behavior, Example.
+1. `src/<name>.ts`, with its options type after the helper if it takes options.
+2. Export it, and its type, from `index.ts`.
+3. `docs/<name>.md`, same layout as the others: the signature, the table of what it takes, Returns when it returns something, Behavior, Example.
 4. Link it under API in `README.md`.
 5. `npm run ts:check`.

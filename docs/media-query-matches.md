@@ -2,17 +2,17 @@
 
 Tells whether a media query matches right now.
 
-## Signature
-
 ```ts
 mediaQueryMatches(query: string): boolean
 ```
 
-| Parameter | Type     |                                 |
-| --------- | -------- | ------------------------------- |
-| `query`   | `string` | a media query, with parentheses |
+| Option  | Type     | Required | Default |                                 |
+| ------- | -------- | -------- | ------- | ------------------------------- |
+| `query` | `string` | yes      |         | a media query, with parentheses |
 
-Returns `window.matchMedia(query).matches`.
+## Returns
+
+A `boolean`: `window.matchMedia(query).matches`.
 
 ## Behavior
 
