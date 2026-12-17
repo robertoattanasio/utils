@@ -1,11 +1,11 @@
 # @robertoattanasio/utils
 
-Plain TypeScript helpers shared across my projects. Private package on GitHub Packages.
+Plain TypeScript helpers shared across my projects, and the Node scripts a project runs from its own `package.json`. Private package on GitHub Packages.
 
 ## Docs
 
 - [README.md](./README.md): install, list of the API.
-- [docs/](./docs/): one file per helper, plus [scripts.md](./docs/scripts.md) and [release.md](./docs/release.md).
+- [docs/](./docs/): one file per helper and per project script, plus [scripts.md](./docs/scripts.md), the npm scripts of this package, and [release.md](./docs/release.md).
 
 Read the helper's doc before changing it. When a helper changes, update its doc in the same change.
 
@@ -14,7 +14,9 @@ Read the helper's doc before changing it. When a helper changes, update its doc 
 ```
 index.ts
 src/
-  <name>.ts
+  <name>.ts        a helper
+scripts/
+  <name>.js        a project script
 docs/
   <name-kebab-case>.md
 ```
@@ -29,6 +31,13 @@ docs/
 - No dependencies and no React: plain TypeScript, DOM types only.
 - Code that reads `document` or `window` at call time guards for the server and returns a neutral value.
 - No comments in the code unless asked.
+
+## Project scripts
+
+- A script in `scripts/` is plain JavaScript run by Node as it is, never compiled: `node node_modules/@robertoattanasio/utils/scripts/<name>.js`. It is not exported from `index.ts` and the package has no `bin`: the project that wants it writes the line in its own `package.json`.
+- One script per file, with what it needs inside: no file shared between scripts, no dependencies, only Node's own modules.
+- It works on the folder it is run from, checks that a `package.json` is there, and on a mistake prints `<name>: <what to do>` and exits with 1.
+- Its doc is `docs/<name>.md`, linked under Project scripts in `README.md`.
 
 ## Adding a helper
 

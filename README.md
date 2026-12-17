@@ -1,6 +1,6 @@
 # @robertoattanasio/utils
 
-Plain TypeScript helpers shared across my projects.
+Plain TypeScript helpers shared across my projects, and two scripts a project runs from its own `package.json`.
 Private package, published on GitHub Packages.
 
 ## Installation
@@ -26,6 +26,13 @@ npm install @robertoattanasio/utils
 - [resourceDownload](./docs/resource-download.md): downloads a file from a URL under a chosen file name
 - [viewTransitionCreate](./docs/view-transition-create.md): a root view transition described in JavaScript
 
+## Project scripts
+
+Node scripts a project runs from its root. No command is installed: the project writes the line in its own `package.json`.
+
+- [og-image](./docs/og-image.md): takes the Open Graph image of the running site
+- [clean](./docs/clean.md): removes dependencies, build outputs and caches
+
 ## Scripts
 
-See [docs/scripts.md](./docs/scripts.md).
+The scripts of this package: see [docs/scripts.md](./docs/scripts.md).
