@@ -37,8 +37,7 @@
   "scripts": {
     "dev": "tools dev",
     "build": "tools build",
-    "ts:check": "tools check",
-    "build:release": "tools release"
+    "ts:check": "tools check"
   },
   "devDependencies": {
     "@robertoattanasio/tools": "^0.2.0"
