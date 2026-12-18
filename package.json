@@ -1,0 +1,46 @@
+{
+  "name": "@robertoattanasio/utils",
+  "version": "0.1.0",
+  "description": "Helpers shared across my projects.",
+  "license": "MIT",
+  "author": "Roberto Attanasio",
+  "homepage": "https://github.com/robertoattanasio/utils#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/robertoattanasio/utils.git"
+  },
+  "bugs": {
+    "url": "https://github.com/robertoattanasio/utils/issues"
+  },
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "index.ts",
+    "scripts",
+    "src"
+  ],
+  "workspaces": [
+    "."
+  ],
+  "sideEffects": false,
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "dev": "tools dev",
+    "build": "tools build",
+    "ts:check": "tools check",
+    "build:release": "tools release"
+  },
+  "devDependencies": {
+    "@robertoattanasio/tools": "^0.2.0"
+  }
+}
