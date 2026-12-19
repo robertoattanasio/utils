@@ -1,6 +1,6 @@
 # @robertoattanasio/utils
 
-Plain TypeScript helpers shared across my projects, and a script a project runs from its own `package.json`.
+Plain TypeScript helpers shared across Roberto Attanasio's projects, and a script a project runs from its own `package.json`.
 
 ## Installation
 
