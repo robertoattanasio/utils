@@ -1,6 +1,6 @@
 {
   "name": "@robertoattanasio/utils",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "TypeScript helpers shared across Roberto Attanasio's projects.",
   "license": "MIT",
   "author": "Roberto Attanasio",
