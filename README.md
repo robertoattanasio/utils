@@ -22,6 +22,10 @@ Node scripts a project runs from its root. No command is installed: the project 
 
 - [og-image](./docs/og-image.md): takes the Open Graph image of the running site
 
+## Contributing
+
+See the [contributing guide](https://github.com/robertoattanasio/.github/blob/master/CONTRIBUTING.md): how to report a bug, write an issue and submit a pull request.
+
 ## License
 
 [MIT](./LICENSE)
